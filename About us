@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Full Moon Family Foundation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            color: #252525;
+            background: #ffffff;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            height: 72px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .logo img {
+            height: 55px;
+            width: auto;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #171717;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #a67c35;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* HERO BANNER */
+
+        .hero {
+            height: 450px;
+            background:
+                linear-gradient(rgba(0,0,0,0.35),
+                                rgba(0,0,0,0.35)),
+                url('../assets/images/about-banner.jpg');
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: ellipse(110% 100% at 50% 0%);
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 64px;
+            font-weight: normal;
+            text-align: center;
+        }
+
+        /* ABOUT CONTENT */
+
+        .about-section {
+            max-width: 1150px;
+            margin: 110px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 25px;
+        }
+
+        .about-content h2 {
+            font-size: 36px;
+            font-weight: normal;
+            margin-bottom: 22px;
+            color: #333333;
+        }
+
+        .about-content p {
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            color: #555555;
+        }
+
+        .about-content .highlight {
+            color: #98702d;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #222d29;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: #e4c68b;
+            text-decoration: none;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 0 20px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 25px;
+                gap: 22px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .hero {
+                height: 300px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .about-section {
+                margin: 65px auto;
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-image img {
+                height: 280px;
+            }
+
+            .about-content h2 {
+                font-size: 29px;
+            }
+
+            .about-content p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+
+        <a href="../index.html" class="logo">
+            <img src="../assets/images/logo.png"
+                 alt="Full Moon Family Foundation Logo">
+        </a>
+
+        <button class="menu-toggle"
+                onclick="toggleMenu()"
+                aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav id="navigation">
+
+            <a href="../index.html">Home</a>
+
+            <a href="./">About</a>
+
+            <a href="../our-work/">What We Do</a>
+
+            <a href="../get-involved/">Get Involved</a>
+
+            <a href="../news/">News</a>
+
+            <a href="../gallery/">Media</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO BANNER -->
+    <section class="hero">
+
+        <h1>About Us</h1>
+
+    </section>
+
+
+    <!-- ABOUT FOUNDATION -->
+    <section class="about-section">
+
+        <div class="about-image">
+
+            <img src="../assets/images/foundation-history.jpg"
+                 alt="Full Moon Family Foundation community">
+
+        </div>
+
+        <div class="about-content">
+
+            <h2>Our Story, Our Mission, Our Hope</h2>
+
+            <p>
+                Established in <span class="highlight">1996</span>,
+                Full Moon Family Foundation began with a simple
+                yet meaningful vision: to bring hope, care and
+                opportunities to children and communities in need.
+            </p>
+
+            <p>
+                Founded by our grandfather, the foundation has
+                grown from a small community initiative into
+                a place of care and support for children from
+                different parts of Myanmar.
+            </p>
+
+            <p>
+                Today, we care for more than
+                <span class="highlight">200 orphaned children</span>,
+                providing essential support, including education,
+                accommodation, food and a nurturing environment
+                where every child can grow with dignity and hope.
+            </p>
+
+            <p>
+                Beyond caring for children, we remain committed
+                to serving communities and creating opportunities
+                for a brighter and more sustainable future.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>Full Moon Family Foundation</p>
+
+        <p>Serving children and communities since 1996.</p>
+
+        <p>
+            <a href="../index.html">Back to Home</a>
+        </p>
+
+        <p>© 2026 Full Moon Family Foundation. All rights reserved.</p>
+
+    </footer>
+
+
+    <script>
+
+        function toggleMenu() {
+
+            document.getElementById("navigation")
+                .classList.toggle("active");
+
+        }
+
+    </script>
+
+</body>
+</html>
