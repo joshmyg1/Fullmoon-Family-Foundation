@@ -177,4 +177,449 @@
         }
 
         .payment-method select:focus {
-            outline: 2px solid #a67c35
+            outline: 2px solid #a67c35;
+            outline-offset: 2px;
+        }
+
+        /* PAYMENT DETAILS */
+
+        .payment-details {
+            background: white;
+            max-width: 430px;
+            margin: 0 auto;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            text-align: center;
+        }
+
+        .payment-details[hidden] {
+            display: none;
+        }
+
+        .payment-details h3 {
+            font-size: 23px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .payment-details p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .payment-details strong {
+            color: #333;
+        }
+
+        .payment-number {
+            overflow-wrap: anywhere;
+            font-weight: bold;
+            color: #98702d !important;
+        }
+
+        /* QR CODE */
+
+        .qr-image {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            display: block;
+            margin: auto;
+            border: 1px solid #eee;
+            padding: 10px;
+            border-radius: 10px;
+            background: white;
+        }
+
+        .scan-text {
+            margin-top: 22px;
+            font-size: 16px;
+            color: #98702d;
+            font-weight: bold;
+        }
+
+        /* THANK YOU */
+
+        .thank-you {
+            max-width: 800px;
+            margin: 60px auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .thank-you h2 {
+            font-size: 30px;
+            font-weight: normal;
+            margin-bottom: 18px;
+        }
+
+        .thank-you p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #222d29;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            line-height: 1.9;
+        }
+
+        footer a {
+            color: #e4c68b;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 20px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 25px;
+                gap: 22px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .hero {
+                height: 290px;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .intro h2,
+            .donation-container h2 {
+                font-size: 29px;
+            }
+
+            .payment-details {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            <img
+                src="../assets/images/logo.png"
+                alt="Full Moon Family Foundation Logo"
+            >
+        </div>
+
+        <button
+            class="menu-toggle"
+            type="button"
+            onclick="toggleMenu()"
+            aria-label="Toggle navigation"
+            aria-controls="navigation"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
+
+        <nav id="navigation">
+            <a href="../index.html">Home</a>
+            <a href="../about/">About Us</a>
+            <a href="./" class="active" aria-current="page">Donate</a>
+            <a href="../projects/">Previous Projects</a>
+            <a href="../gallery/">Media</a>
+        </nav>
+
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <h1>Support Our Mission</h1>
+    </section>
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+
+        <h2>Every Contribution Makes a Difference</h2>
+
+        <p>
+            Your generosity helps us continue our mission of
+            caring for children and supporting communities
+            across Myanmar.
+        </p>
+
+        <p>
+            Every contribution, big or small, helps provide
+            essential support, education, food and a brighter
+            future for the children in our care.
+        </p>
+
+        <p class="bible-verse">
+            "Whatever you do, work at it with all your heart,
+            as working for the Lord, not for human masters."
+            <br>
+            Colossians 3:23
+        </p>
+
+    </section>
+
+    <!-- DONATION SECTION -->
+
+    <section class="donation-section">
+
+        <div class="donation-container">
+
+            <h2>Make a Donation</h2>
+
+            <p class="description">
+                You can support Full Moon Family Foundation
+                through your preferred payment method.
+                Thank you for being part of our journey.
+            </p>
+
+            <!-- PAYMENT DROPDOWN -->
+
+            <div class="payment-method">
+
+                <label for="paymentMethod">
+                    Select Payment Method
+                </label>
+
+                <select
+                    id="paymentMethod"
+                    onchange="showPaymentMethod()"
+                >
+                    <option value="">
+                        -- Select Payment Method --
+                    </option>
+
+                    <option value="qr">
+                        Pay with QR Code
+                    </option>
+
+                    <option value="kpay">
+                        Pay with KPay
+                    </option>
+
+                    <option value="bank">
+                        Pay with Bank Number
+                    </option>
+                </select>
+
+            </div>
+
+            <!-- QR CODE PAYMENT -->
+
+            <div
+                id="qrPayment"
+                class="payment-details"
+                hidden
+            >
+
+                <h3>Pay with QR Code</h3>
+
+                <p>
+                    Open your banking application
+                    and scan the QR code below.
+                </p>
+
+                <img
+                    src="../assets/images/donation-qr.png"
+                    alt="Full Moon Family Foundation donation QR code"
+                    class="qr-image"
+                >
+
+                <div class="scan-text">
+                    Scan the QR Code to Support Us
+                </div>
+
+            </div>
+
+            <!-- KPAY PAYMENT -->
+
+            <div
+                id="kpayPayment"
+                class="payment-details"
+                hidden
+            >
+
+                <h3>Pay with KPay</h3>
+
+                <p>
+                    You can support our foundation
+                    by transferring your donation
+                    through KBZPay.
+                </p>
+
+                <p><strong>KPay Account Name:</strong></p>
+
+                <p>
+                    Add your official KPay account name here
+                </p>
+
+                <p><strong>KPay Phone Number:</strong></p>
+
+                <p class="payment-number">
+                    Add your official KPay number here
+                </p>
+
+            </div>
+
+            <!-- BANK TRANSFER -->
+
+            <div
+                id="bankPayment"
+                class="payment-details"
+                hidden
+            >
+
+                <h3>Pay with Bank Transfer</h3>
+
+                <p>
+                    You can donate directly
+                    through a bank transfer.
+                </p>
+
+                <p><strong>Bank Name:</strong></p>
+
+                <p>Add your bank name here</p>
+
+                <p><strong>Account Holder:</strong></p>
+
+                <p>
+                    Add your official account holder name here
+                </p>
+
+                <p><strong>Bank Account Number:</strong></p>
+
+                <p class="payment-number">
+                    Add your official bank account number here
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- THANK YOU -->
+
+    <section class="thank-you">
+
+        <h2>Thank You for Your Generosity</h2>
+
+        <p>
+            Your kindness and generosity mean more than words
+            can express. Together, we can continue bringing
+            hope, care and opportunities to children and
+            communities who need our support.
+        </p>
+
+        <p>
+            Thank you for standing with Full Moon Family
+            Foundation.
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>Full Moon Family Foundation</p>
+
+        <p>Serving children and communities since 1996.</p>
+
+        <p>
+            <a href="../index.html">Back to Home</a>
+        </p>
+
+        <p>
+            © 2026 Full Moon Family Foundation.
+            All rights reserved.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        function toggleMenu() {
+            const navigation =
+                document.getElementById("navigation");
+
+            const button =
+                document.querySelector(".menu-toggle");
+
+            const isOpen =
+                navigation.classList.toggle("active");
+
+            button.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+        }
+
+        function showPaymentMethod() {
+            const selectedMethod =
+                document.getElementById("paymentMethod").value;
+
+            const qrPayment =
+                document.getElementById("qrPayment");
+
+            const kpayPayment =
+                document.getElementById("kpayPayment");
+
+            const bankPayment =
+                document.getElementById("bankPayment");
+
+            qrPayment.hidden = true;
+            kpayPayment.hidden = true;
+            bankPayment.hidden = true;
+
+            if (selectedMethod === "qr") {
+                qrPayment.hidden = false;
+            } else if (selectedMethod === "kpay") {
+                kpayPayment.hidden = false;
+            } else if (selectedMethod === "bank") {
+                bankPayment.hidden = false;
+            }
+        }
+    </script>
+
+</body>
+</html>
