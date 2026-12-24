@@ -1,23 +1,493 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Full Moon Family Foundation</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Full Moon Family Foundation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #292929;
+    background: white;
+}
+
+/* HEADER */
+
+header {
+    min-height: 85px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.logo img {
+    height: 65px;
+    max-width: 180px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    color: #222;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 15px;
+}
+
+nav a:hover,
+nav a.active {
+    color: #a67c35;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* HERO BANNER */
+
+.hero {
+    height: 520px;
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.35),
+            rgba(0,0,0,0.35)
+        ),
+        url('assets/images/home-banner.jpg');
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    clip-path: ellipse(110% 100% at 50% 0%);
+}
+
+.hero-content {
+    color: white;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 60px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 22px;
+    line-height: 1.7;
+}
+
+/* INTRODUCTION */
+
+.intro {
+    max-width: 900px;
+    margin: 70px auto;
+    padding: 0 25px;
+    text-align: center;
+}
+
+.intro h2 {
+    font-size: 38px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.intro p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #666;
+}
+
+/* MEMBERS SECTION */
+
+.members-section {
+    background: #f8f7f3;
+    padding: 80px 25px;
+    text-align: center;
+}
+
+.members-section h2 {
+    font-size: 38px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.members-description {
+    font-size: 17px;
+    color: #666;
+    margin-bottom: 45px;
+}
+
+.members-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.member-card {
+    background: white;
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    color: inherit;
+    transition: transform 0.3s;
+}
+
+.member-card:hover {
+    transform: translateY(-5px);
+}
+
+.member-card:focus-visible,
+.back-button:focus-visible,
+.menu-toggle:focus-visible {
+    outline: 3px solid #a67c35;
+    outline-offset: 3px;
+}
+
+.member-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.member-info {
+    padding: 25px 15px;
+}
+
+.member-info h3 {
+    font-size: 23px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.member-info p {
+    font-size: 15px;
+    color: #98702d;
+}
+
+/* SELECTED MEMBER BIOGRAPHY */
+
+.member-details {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+
+.member-details[hidden],
+.members-grid[hidden],
+.members-description[hidden] {
+    display: none;
+}
+
+.member-details img {
+    width: 100%;
+    max-width: 350px;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.member-details h3 {
+    font-size: 30px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.member-role {
+    color: #98702d;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.member-biography {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.back-button {
+    background: #222d29;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.back-button:hover {
+    background: #98702d;
+}
+
+/* PHOTO GALLERY */
+
+.gallery-section {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 25px;
+    text-align: center;
+}
+
+.gallery-section h2 {
+    font-size: 36px;
+    font-weight: normal;
+    margin-bottom: 35px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #222d29;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    line-height: 2;
+}
+
+footer p {
+    font-size: 17px;
+}
+
+footer a {
+    color: #e4c68b;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* TABLET */
+
+@media (max-width: 992px) {
+    .members-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        gap: 15px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    header {
+        padding: 10px 20px;
+        min-height: 75px;
+    }
+
+    .logo img {
+        height: 55px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        gap: 22px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .hero {
+        height: 350px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .intro h2,
+    .members-section h2 {
+        font-size: 29px;
+    }
+
+    .members-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .member-card img {
+        height: 320px;
+    }
+
+    .member-details {
+        padding: 25px 18px;
+    }
+
+    .member-details img {
+        height: 300px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-grid img {
+        height: 150px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <h1>Full Moon Family Foundation</h1>
+<!-- HEADER -->
 
-    <p>Serving children and communities since 1996.</p>
+<header>
 
-    <nav>
-        <a href="index.html">Home</a>
+    <div class="logo">
+        <img
+            src="assets/images/logo.png"
+            alt="Full Moon Family Foundation Logo"
+        >
+    </div>
+
+    <button
+        class="menu-toggle"
+        type="button"
+        onclick="toggleMenu()"
+        aria-label="Toggle navigation"
+        aria-controls="navigation"
+        aria-expanded="false"
+    >
+        ☰
+    </button>
+
+    <nav id="navigation">
+        <a href="index.html" class="active" aria-current="page">Home</a>
         <a href="about/">About Us</a>
         <a href="donate/">Donate</a>
         <a href="projects/">Previous Projects</a>
         <a href="gallery/">Media</a>
     </nav>
 
-</body>
-</html>
+</header>
+
+<!-- HERO BANNER -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Full Moon Family Foundation</h1>
+
+        <p>
+            Serving children and communities since 1996.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="intro">
+
+    <h2>Welcome to Full Moon Family Foundation</h2>
+
+    <p>
+        Our foundation is dedicated to providing care,
+        education, and opportunities for children and
+        communities in need.
+
+        Together, we work toward creating a brighter
+        and more hopeful future.
+    </p>
+
+</section>
+
+<!-- MEMBERS SECTION -->
+
+<section class="members-section" id="members">
+
+    <h2>Meet Our Members</h2>
+
+    <p class="members-description" id="membersDescription">
+        Meet the people who help care for and support
+        our foundation.
+    </p>
+
+    <!-- MEMBERS LIST -->
+
+    <div class="members-grid" id="membersGrid">
+
+        <button
+            class="member-card"
+            type="button"
+            onclick="showMember(0)"
+        >
+        
