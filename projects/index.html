@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | Full Moon Family Foundation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            color: #292929;
+            background: #fff;
+        }
+
+        /* HEADER */
+
+        header {
+            min-height: 76px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            max-width: 180px;
+            display: block;
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #222;
+            font-size: 14px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #a67c35;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            height: 450px;
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.35),
+                    rgba(0,0,0,0.35)
+                ),
+                url('../assets/images/projects-banner.jpg');
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: ellipse(110% 100% at 50% 0%);
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 65px;
+            font-weight: normal;
+            text-align: center;
+        }
+
+        /* PROJECT SECTIONS */
+
+        .project-section {
+            padding: 85px 25px;
+        }
+
+        .project-container {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 25px;
+        }
+
+        .project-content h2 {
+            font-size: 34px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .project-content p {
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        /* BLUE SECTION */
+
+        .blue-section {
+            background: #08639c;
+            color: white;
+        }
+
+        .blue-section .project-content h2,
+        .blue-section .project-content p {
+            color: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #222d29;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            line-height: 1.9;
+        }
+
+        footer a {
+            color: #e4c68b;
+            text-decoration: none;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 0 20px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 25px;
+                gap: 22px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .hero {
+                height: 300px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .project-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .project-image img {
+                height: 260px;
+            }
+
+            .project-content h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            <img
+                src="../assets/images/logo.png"
+                alt="Full Moon Family Foundation Logo"
+            >
+        </div>
+
+        <button
+            class="menu-toggle"
+            type="button"
+            onclick="toggleMenu()"
+            aria-label="Toggle navigation"
+            aria-controls="navigation"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
+
+        <nav id="navigation">
+            <a href="../index.html">Home</a>
+            <a href="../about/">About Us</a>
+            <a href="../donate/">Donate</a>
+            <a href="./" class="active" aria-current="page">
+                Projects
+            </a>
+            <a href="../gallery/">Media</a>
+        </nav>
+
+    </header>
+
+    <!-- HERO BANNER -->
+
+    <section class="hero">
+        <h1>Projects</h1>
+    </section>
+
+    <!-- RESOURCE DISTRIBUTION CENTER -->
+
+    <section class="project-section">
+
+        <div class="project-container">
+
+            <div class="project-image">
+                <img
+                    src="../assets/images/resource-distribution.jpg"
+                    alt="Resource Distribution Center"
+                >
+            </div>
+
+            <div class="project-content">
+
+                <h2>Resource Distribution Center</h2>
+
+                <p>
+                    A distribution system to support poor families,
+                    elders, refugees, and the homeless by providing
+                    food, clothing, and other essential items.
+                </p>
+
+                <p>
+                    Our foundation is committed to supporting
+                    communities in need and helping families
+                    access essential resources.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS DEVELOPMENT -->
+
+    <section class="project-section blue-section">
+
+        <div class="project-container">
+
+            <div class="project-content">
+
+                <h2>Skills Development</h2>
+
+                <p>
+                    Workshops are scheduled on a range of topics,
+                    including arts, music, job search strategies,
+                    social entrepreneurship training,
+                    and mental health education.
+                </p>
+
+                <p>
+                    English workshops aim to enhance literacy
+                    and conversational skills for children,
+                    university students, and adults.
+                </p>
+
+                <p>
+                    Our programs encourage personal growth,
+                    confidence, and opportunities for a
+                    brighter future.
+                </p>
+
+            </div>
+
+            <div class="project-image">
+                <img
+                    src="../assets/images/skills-development.jpg"
+                    alt="Skills Development"
+                >
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>Full Moon Family Foundation</p>
+
+        <p>Serving children and communities since 1996.</p>
+
+        <p>
+            <a href="../index.html">Back to Home</a>
+        </p>
+
+        <p>
+            © 2026 Full Moon Family Foundation.
+            All rights reserved.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        function toggleMenu() {
+            const navigation =
+                document.getElementById("navigation");
+
+            const button =
+                document.querySelector(".menu-toggle");
+
+            const isOpen =
+                navigation.classList.toggle("active");
+
+            button.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+        }
+    </script>
+
+</body>
+</html>
