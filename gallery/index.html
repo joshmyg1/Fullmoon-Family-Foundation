@@ -94,6 +94,83 @@
             font-weight: normal;
             text-align: center;
         }
+        /* ACCOMMODATION & FACILITIES */
+
+.accommodation-section {
+    max-width: 1200px;
+    margin: 80px auto 40px;
+    padding: 0 25px;
+    text-align: center;
+}
+
+.accommodation-section h2 {
+    font-size: 36px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.accommodation-description {
+    font-size: 17px;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.accommodation-dropdown {
+    max-width: 450px;
+    margin: 0 auto 40px;
+}
+
+.accommodation-dropdown select {
+    width: 100%;
+    padding: 15px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    color: #333;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.accommodation-dropdown select:focus {
+    outline: 2px solid #a67c35;
+    outline-offset: 2px;
+}
+
+.accommodation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.accommodation-grid[hidden] {
+    display: none;
+}
+
+.accommodation-grid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+/* ACCOMMODATION MOBILE */
+
+@media (max-width: 768px) {
+    .accommodation-section h2 {
+        font-size: 29px;
+    }
+
+    .accommodation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .accommodation-grid img {
+        height: 240px;
+    }
+}
 
         /* GALLERY SECTION */
 
@@ -253,6 +330,75 @@
         <h1>Media</h1>
     </section>
 
+    <!-- ACCOMMODATION & FACILITIES -->
+
+<section class="accommodation-section">
+
+    <h2>Accommodation & Facilities</h2>
+
+    <p class="accommodation-description">
+        Explore the buildings and facilities
+        at Full Moon Family Foundation.
+    </p>
+
+    <!-- DROPDOWN -->
+
+    <div class="accommodation-dropdown">
+
+        <label for="accommodationSelect">
+            Select a Building or Facility
+        </label>
+
+        <br><br>
+
+        <select
+            id="accommodationSelect"
+            onchange="showAccommodation()"
+        >
+
+            <option value="">
+                -- Select Accommodation --
+            </option>
+
+            <option value="founder">
+                Founder House
+            </option>
+
+            <option value="church">
+                Church
+            </option>
+
+            <option value="men">
+                Men's Dormitory
+            </option>
+
+            <option value="women">
+                Women's Dormitory
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- ACCOMMODATION PHOTOS -->
+
+    <div
+        class="accommodation-grid"
+        id="accommodationGrid"
+        hidden
+        aria-live="polite"
+    >
+
+        <img id="accommodationImage1" src="" alt="">
+
+        <img id="accommodationImage2" src="" alt="">
+
+        <img id="accommodationImage3" src="" alt="">
+
+    </div>
+
+</section>
+
     <!-- PHOTO GALLERY -->
 
     <section class="gallery-section">
@@ -366,6 +512,82 @@
                 String(isOpen)
             );
         }
+/* ACCOMMODATION PHOTO DATA */
+
+const accommodationPhotos = {
+
+    founder: [
+        "../assets/images/founder-house1.jpg",
+        "../assets/images/founder-house2.jpg",
+        "../assets/images/founder-house3.jpg"
+    ],
+
+    church: [
+        "../assets/images/church1.jpg",
+        "../assets/images/church2.jpg",
+        "../assets/images/church3.jpg"
+    ],
+
+    men: [
+        "../assets/images/men-dorm1.jpg",
+        "../assets/images/men-dorm2.jpg",
+        "../assets/images/men-dorm3.jpg"
+    ],
+
+    women: [
+        "../assets/images/women-dorm1.jpg",
+        "../assets/images/women-dorm2.jpg",
+        "../assets/images/women-dorm3.jpg"
+    ]
+
+};
+
+/* DISPLAY SELECTED ACCOMMODATION */
+
+function showAccommodation() {
+
+    const selected =
+        document.getElementById("accommodationSelect").value;
+
+    const grid =
+        document.getElementById("accommodationGrid");
+
+    const images = [
+        document.getElementById("accommodationImage1"),
+        document.getElementById("accommodationImage2"),
+        document.getElementById("accommodationImage3")
+    ];
+
+    if (!selected || !accommodationPhotos[selected]) {
+
+        grid.hidden = true;
+
+        images.forEach(image => {
+            image.removeAttribute("src");
+            image.alt = "";
+        });
+
+        return;
+    }
+
+    const selectedPhotos = accommodationPhotos[selected];
+
+    const selectedLabel =
+        document.getElementById("accommodationSelect")
+            .selectedOptions[0].textContent.trim();
+
+    images.forEach((image, index) => {
+
+        image.src = selectedPhotos[index];
+
+        image.alt =
+            selectedLabel + " - Photo " + (index + 1);
+
+    });
+
+    grid.hidden = false;
+}
+        
     </script>
 
 </body>
